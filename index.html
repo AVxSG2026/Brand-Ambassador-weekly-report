@@ -1,0 +1,484 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#7a1a3d"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="apple-mobile-web-app-title" content="BA Sales">
+<title>BA Sales</title>
+<style>
+:root{--ink:#3a1f2b;--muted:#75626a;--line:#efe0e5;--bg:#fbf4f6;--dark:#8a1f45;--dark2:#9a2a54;--mint:#f6b9cd;--mint2:#f9cddb;--tint:#fbe6ee;--soft:#f8f1f3;--red:#b3261e;--brand:#e4004b;--white:#fff;--sat:env(safe-area-inset-top,0px);--sab:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 "Segoe UI Variable Text","Segoe UI",system-ui,-apple-system,Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+h1,h2,h3,.display{font-family:ui-rounded,"SF Pro Rounded","Segoe UI Variable Display","Segoe UI",system-ui,-apple-system,Roboto,sans-serif;letter-spacing:-.02em}
+.topbar{background:#7a1a3d;color:#fff;padding:calc(var(--sat) + 0px) 0 0}
+.topbar .in{max-width:560px;margin:0 auto;height:60px;padding:0 16px;display:flex;align-items:center;justify-content:space-between}
+.logo{display:flex;align-items:center;gap:11px;font-size:20px;font-weight:800;letter-spacing:-.02em}
+.logo img{width:36px;height:36px;border-radius:10px;display:block;box-shadow:0 0 0 2px rgba(255,255,255,.16)}
+.chip{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.09);border-radius:30px;padding:7px 13px;font-size:13px;font-weight:600;color:#f8dfe8}
+.chip i{width:9px;height:9px;border-radius:50%;background:#6fc9a4;box-shadow:0 0 0 3px rgba(111,201,164,.2)}
+.chip.off i{background:#e0a94a;box-shadow:0 0 0 3px rgba(224,169,74,.2)}
+main{max-width:560px;margin:0 auto;padding:20px 16px calc(104px + var(--sab))}
+section{animation:none}
+button,.btn{border:0;border-radius:16px;padding:13px 18px;background:var(--dark);color:#fff;font:inherit;font-weight:700;font-size:14.5px;cursor:pointer;transition:transform .08s,background .15s}
+button:active{transform:scale(.98)}
+button.secondary{background:var(--tint);color:var(--dark)}button.danger{background:#fff;color:var(--red);box-shadow:inset 0 0 0 1.5px #ecc5cf}button:disabled{opacity:.5;cursor:not-allowed}
+button:focus-visible,a:focus-visible{outline:3px solid #f2a9c1;outline-offset:2px}
+.card{background:var(--white);border:1px solid var(--line);border-radius:24px;padding:18px;margin-bottom:14px}
+.card h2{font-size:18px;font-weight:800;margin:0}
+.card .sub{color:var(--muted);font-size:13.5px;margin:4px 0 0}
+.pagehead{margin:4px 4px 16px}.pagehead h1{font-size:28px;line-height:1.1;margin:0;font-weight:800}.pagehead p{margin:6px 0 0;color:var(--muted)}
+.hidden{display:none!important}
+.muted{color:var(--muted);font-size:13px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.pill{display:inline-block;background:var(--tint);color:#8a1f45;padding:4px 11px;border-radius:30px;font-size:12px;font-weight:700}
+.empty{color:var(--muted);font-size:14px;margin:12px 0 2px}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+
+/* hero */
+.hero{position:relative;overflow:hidden;background:var(--dark);color:#fff;border-radius:30px;padding:22px 22px 22px;margin-bottom:14px;isolation:isolate}
+.hero .deco{position:absolute;right:0;bottom:0;width:150px;height:170px;z-index:-1;pointer-events:none}
+.hero .deco span{position:absolute;bottom:0;background:rgba(255,255,255,.055);border-radius:14px 14px 0 0}
+.hero .deco span:nth-child(1){right:-4px;width:46px;height:170px}
+.hero .deco span:nth-child(2){right:56px;width:46px;height:108px}
+.hero .deco span:nth-child(3){right:116px;width:30px;height:60px}
+.eyebrow{font-size:12.5px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:var(--mint2)}
+.hero h1{font-size:34px;line-height:1.08;margin:8px 0 6px;font-weight:800}
+.hero p.lead{margin:0;color:#fbe3ec;font-size:15px}
+.state{display:flex;align-items:center;gap:13px;margin:18px 0 16px;background:rgba(255,255,255,.075);border:1px solid rgba(255,255,255,.12);border-radius:18px;padding:13px 14px}
+.state .ico{flex:none;width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.1);display:grid;place-items:center;color:#fff0f5}
+.state b{display:block;font-size:15.5px}.state span.t{display:block;font-size:13.5px;color:#f6d5e1}
+.hero .go{width:100%;background:var(--mint);color:var(--dark);font-size:16px;padding:15px;border-radius:18px;font-weight:800}
+.hero .go:active{background:var(--mint2)}
+
+/* last 7 days */
+.week h2{font-size:17px}.week .range{color:var(--muted);font-size:15px}
+.tiles{display:grid;grid-template-columns:1.1fr 1fr 1.1fr;gap:8px;margin:14px 0 6px}
+.tile{display:block;text-align:left;background:var(--soft);color:var(--ink);padding:11px 12px 10px;border-radius:15px;min-width:0}
+.tile small{display:block;font-size:12.5px;font-weight:700;color:#6b5560;white-space:nowrap}
+.tile strong{display:block;font-size:19px;font-weight:800;letter-spacing:-.02em;margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tile.on{background:var(--dark);color:#fff}.tile.on small{color:var(--mint2)}
+.chart{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;height:150px;margin-top:6px;border-bottom:1px solid var(--line)}
+.col{display:flex;flex-direction:column;justify-content:flex-end;min-width:0}
+.bar-wrap{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:4px;padding-bottom:0}
+.bar{width:min(100%,30px);background:#f0e4e9;border-radius:8px 8px 0 0;min-height:6px}
+.bar.has{background:#f2b3c8}.col.now .bar.has{background:var(--dark)}
+.val{font-size:11px;font-weight:800;color:var(--muted);white-space:nowrap}.col.now .val{color:var(--dark)}
+.days{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+.day{text-align:center;font-size:13px;font-weight:600;color:#6b5560;padding:9px 0 0}
+.col.now .day{color:var(--ink);font-weight:800}
+/* labels live under each bar */
+.chart{height:auto;border-bottom:0;margin-top:10px}
+.col{height:158px}
+.col .bar-wrap{border-bottom:1px solid var(--line)}
+.day{padding:10px 0 2px}
+
+/* backup + recent */
+.backup{display:flex;align-items:center;justify-content:space-between;gap:14px}
+.backup h2{font-size:17px}.backup p{margin:4px 0 0;color:var(--muted);font-size:13.5px}
+.backup button{flex:none;background:var(--tint);color:var(--dark);padding:13px 17px}
+.recent .head{display:flex;align-items:center;justify-content:space-between}
+.recent .head button{background:none;color:var(--dark);padding:6px 2px;font-size:15px}
+.rrow{display:flex;width:100%;align-items:center;justify-content:space-between;gap:12px;text-align:left;background:var(--soft);color:var(--ink);border-radius:16px;padding:13px 14px;margin-top:10px}
+.rrow b{display:block;font-size:15px;font-weight:700}.rrow small{display:block;color:var(--muted);font-size:12.5px;font-weight:500;margin-top:1px}
+.rrow strong{font-size:15px;white-space:nowrap}
+
+/* forms */
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+label{display:block;font-size:13px;font-weight:700;color:#6b5560;margin-bottom:6px}
+input,select{width:100%;border:1.5px solid transparent;border-radius:14px;padding:13px 14px;background:var(--soft);color:var(--ink);font:inherit;min-width:0;-webkit-appearance:none;appearance:none}
+select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23846e77' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 13px center;padding-right:36px}
+input:focus,select:focus{outline:0;border-color:var(--dark);background-color:#fff}
+input[readonly]{color:#6b5560}
+.field{min-width:0}.wide{grid-column:1/-1}
+.item{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:10px;align-items:end;background:var(--soft);border-radius:20px;padding:14px;margin-top:12px}
+.item input,.item select{background-color:#fff;border-color:#ecd9e0}
+.item input:focus,.item select:focus{border-color:var(--dark)}
+.item .brand{grid-column:1/11;grid-row:1;display:block;font-size:inherit;font-weight:inherit;letter-spacing:0}
+.item .rm{grid-column:11/13;grid-row:1;padding:12px 0;font-size:20px;line-height:1;border-radius:14px}
+.item .size,.item .color{grid-column:span 6}.item .qty{grid-column:span 4}.item .promo{grid-column:span 8}
+.item label .pill{padding:1px 8px;font-size:10px;margin-left:4px}
+#add{width:100%;border:1.5px dashed #e3a9bd;background:transparent;margin-top:12px}
+.totalrow{display:flex;align-items:baseline;justify-content:space-between}
+.totalrow strong{font-size:32px;font-weight:800;letter-spacing:-.02em}
+#save{flex:1 1 100%;padding:16px;font-size:16px;border-radius:18px}
+.notice{padding:12px 14px;border-radius:16px;background:#fff6e2;color:#6e5118;font-size:13.5px;margin-bottom:14px}
+
+/* history */
+.report{background:#fff;border:1px solid var(--line);border-radius:20px;padding:15px;margin-top:12px}
+.report h3{margin:0;font-size:16.5px;font-weight:800}.report p{margin:2px 0 0;color:var(--muted);font-size:13px}
+.report .rtop{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.report .amt{font-size:18px;font-weight:800;letter-spacing:-.02em;white-space:nowrap}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.report .actions{margin-top:12px}.report .actions button{padding:10px 16px;border-radius:13px}
+#exportList .report{margin-top:8px;padding:12px 14px;border-radius:16px}
+#exportList label.report{margin-bottom:0;color:var(--ink);font-weight:500;font-size:14px}
+.card p{margin:8px 0 0}.card p.muted{margin-top:6px}
+
+/* history */
+.search{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:0 14px;margin:0 0 12px;color:#75626a}
+.search input{border:0;background:transparent;padding:14px 0;border-radius:0;font-size:15px;-webkit-appearance:none}
+.search input{font-weight:400}.search input::placeholder{font-weight:400;color:#8e7b83}.search input:focus{background:transparent}.search:focus-within{border-color:var(--dark)}
+.histmeta{margin:0 2px 14px;color:var(--muted);font-size:14px}
+.mhead{margin:18px 2px 8px;font:800 12.5px/1 inherit;font-family:inherit;letter-spacing:.09em;text-transform:uppercase;color:#75626a}
+.hrow{background:#fff;border:1px solid var(--line);border-radius:18px;margin-bottom:9px;overflow:hidden}
+.hmain{display:flex;align-items:center;gap:13px;width:100%;text-align:left;background:none;color:var(--ink);border-radius:0;padding:12px 14px}
+.dbadge{flex:none;width:46px;height:46px;border-radius:13px;background:var(--tint);color:var(--dark);display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1}
+.dbadge b{font-size:18px;font-weight:800}.dbadge i{font-style:normal;font-size:10.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;margin-top:3px}
+.hinfo{flex:1;min-width:0}.hinfo b{display:block;font-size:16px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hinfo small{display:block;color:var(--muted);font-size:12.5px;font-weight:500;margin-top:2px;line-height:1.35}
+.hamt{flex:none;font-size:16px;font-weight:800;letter-spacing:-.01em}
+/* detail sheet */
+#sheetWrap{position:fixed;inset:0;z-index:25}
+.scrim{position:absolute;inset:0;background:rgba(48,14,28,.5);opacity:0;transition:opacity .22s}
+.sheet{position:absolute;left:0;right:0;bottom:0;margin:0 auto;max-width:560px;max-height:90vh;max-height:90dvh;display:flex;flex-direction:column;background:#fff;border-radius:28px 28px 0 0;transform:translateY(100%);transition:transform .24s ease-out}
+#sheetWrap.show .scrim{opacity:1}#sheetWrap.show .sheet{transform:none}
+.grab{flex:none;width:42px;height:5px;border-radius:5px;background:#e6d4db;margin:10px auto 6px}
+.sbody{flex:1;overflow-y:auto;padding:8px 18px 4px;-webkit-overflow-scrolling:touch}
+.shhead{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:14px}
+.shhead h2{font-size:25px;font-weight:800;margin:0;overflow-wrap:anywhere}.shhead p{margin:4px 0 0;color:var(--muted);font-size:14px}
+.x{flex:none;width:42px;height:42px;padding:0;border-radius:14px;background:var(--soft);color:var(--ink);display:grid;place-items:center}
+.stat{background:var(--soft);border-radius:16px;padding:12px 14px}
+.stat small{display:block;font-size:12.5px;font-weight:600;color:#6b5560}
+.stat strong{display:block;font-size:24px;font-weight:800;letter-spacing:-.02em;margin-top:1px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0 6px}
+.two .stat strong{font-size:20px}
+#shItems{margin-top:6px}
+.li{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;padding:13px 2px;border-top:1px solid var(--line)}
+.li b{display:block;font-size:15px;font-weight:800;overflow-wrap:anywhere}.li small{display:block;color:var(--muted);font-size:13px;margin-top:3px}
+.qx{flex:none;font-weight:800;font-size:15px}
+.shact{flex:none;display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:12px 18px calc(18px + var(--sab));border-top:1px solid var(--line);background:#fff}
+.shact button{padding:15px;border-radius:16px;font-size:15.5px}
+.notice a.btn{display:inline-block;margin-top:9px;text-decoration:none;padding:10px 16px;border-radius:13px}
+/* checkboxes */
+input.ck{flex:none;width:26px;height:26px;padding:0;margin:0;border:2px solid #d3b5c1;border-radius:9px;background:#fff;cursor:pointer;transition:background .12s,border-color .12s}
+input.ck:checked{background:var(--dark) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5.5 12.5l4.2 4.2 8.8-9.4'/%3E%3C/svg%3E") center/16px no-repeat;border-color:var(--dark)}
+input.ck:focus-visible{outline:3px solid #f2a9c1;outline-offset:2px}
+#exportList label.report:has(input:checked){border-color:#eab2c4;background:#fff7fa}
+/* bottom nav */
+nav.bottom{position:fixed;left:0;right:0;bottom:0;z-index:15;background:#fff;border-top:1px solid var(--line);padding-bottom:var(--sab)}
+nav.bottom .in{max-width:560px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr)}
+nav.bottom .tab{position:relative;display:flex;flex-direction:column;align-items:center;gap:5px;background:none;border-radius:0;color:#7d6a73;font-size:12.5px;font-weight:600;padding:15px 0 11px}
+nav.bottom .tab::before{content:"";position:absolute;top:0;left:50%;width:30px;height:3px;margin-left:-15px;border-radius:0 0 4px 4px;background:transparent}
+nav.bottom .tab.active{color:var(--dark);font-weight:800}
+nav.bottom .tab.active::before{background:var(--brand)}
+nav.bottom svg{display:block}
+
+.toast{position:fixed;left:50%;bottom:calc(92px + var(--sab));transform:translateX(-50%);background:var(--dark);color:#fff;padding:12px 18px;border-radius:14px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:30;max-width:90%;text-align:center}.toast.show{opacity:1}
+.bad{border-color:var(--red)!important;background:#fff6f6!important}
+table{width:100%;border-collapse:collapse;font-size:13px}
+.foot{text-align:center;margin:22px 0 0;font-size:12.5px;color:var(--muted)}.foot a{color:inherit}
+#setup{position:fixed;inset:0;z-index:20;background:var(--dark);display:flex;align-items:center;justify-content:center;padding:18px}
+#setup .card{max-width:420px;width:100%;margin:0;padding:24px;border-radius:28px}
+#setup h2{font-size:26px}
+#setup .wlogo{width:68px;height:68px;border-radius:18px;display:block;margin:0 0 16px;box-shadow:0 6px 18px rgba(138,31,69,.28)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="topbar"><div class="in">
+<div class="logo"><img src="data:image/png;base64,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" alt="Avon" width="36" height="36">BA Sales</div>
+<span class="chip" id="netChip"><i></i><span id="netText">Offline ready</span></span>
+</div></header>
+<main>
+<div class="notice hidden" id="iab" role="note"></div>
+
+<section id="home">
+<div class="hero">
+<div class="deco" aria-hidden="true"><span></span><span></span><span></span></div>
+<div class="eyebrow" id="heroDate"></div>
+<h1 id="heroTitle">Good day</h1>
+<p class="lead" id="heroSub"></p>
+<div class="state"><div class="ico" id="stateIcon"></div><div><b id="stateTitle">Not saved yet</b><span class="t" id="stateText">Record units and sales before you close.</span></div></div>
+<button class="go" id="startBtn">Start today’s report</button>
+</div>
+
+<div class="card week">
+<div class="row"><h2>Last 7 days</h2><span class="range" id="range"></span></div>
+<div class="tiles">
+<button class="tile on" data-m="sales" aria-pressed="true"><small>Sales</small><strong id="tSales">₱0</strong></button>
+<button class="tile" data-m="units" aria-pressed="false"><small>Units</small><strong id="tUnits">0</strong></button>
+<button class="tile" data-m="ft" aria-pressed="false"><small>Foot traffic</small><strong id="tFt">0</strong></button>
+</div>
+<div class="chart" id="chart" role="img"></div>
+</div>
+
+<div class="card backup">
+<div><h2>Device backup</h2><p id="bkText">Reports live on this phone only. Back up once you have a few saved.</p></div>
+<button id="homeBackup">Back up now</button>
+</div>
+
+<div class="card recent">
+<div class="head"><h2>Recent reports</h2><button id="seeAll">See all</button></div>
+<div id="recent"></div>
+</div>
+<p class="foot">Version 1.6</p>
+</section>
+
+<section id="entry" class="hidden">
+<div class="pagehead"><h1>Daily report</h1><p>Saved on this phone, even without signal.</p></div>
+<div class="card">
+<h2>Report information</h2>
+<div class="grid" style="margin-top:14px">
+<div class="field wide"><label for="ba">Brand ambassador</label><input id="ba" list="dlBa" autocomplete="off" placeholder="Enter BA name"></div>
+<div class="field wide"><label for="store">Store / branch</label><input id="store" list="dlStore" autocomplete="off" placeholder="e.g. SM Makati DS"></div>
+<div class="field"><label for="date">Report date</label><input id="date" type="date"></div>
+<div class="field"><label for="ft">Foot traffic</label><input id="ft" type="number" min="0" step="1" inputmode="numeric" placeholder="0"></div>
+<div class="field wide"><label for="reportNote">Notes (optional)</label><input id="reportNote" placeholder="Anything worth noting today"></div>
+</div>
+</div>
+<div class="card">
+<div class="row"><h2>Products sold</h2><span class="pill" id="lineCount">0 product lines</span></div>
+<p class="muted">Pick a brand, then a size. Type and colors follow automatically. Choose “Other” for items that aren’t in the product list. Set the promo for each line; “No promo” means regular price.</p>
+<div id="items"></div>
+<button class="secondary" id="add">+ Add product</button>
+</div>
+<div class="card">
+<div class="totalrow"><span class="muted" style="font-size:14px;font-weight:600">Total units</span><strong id="qtyTotal">0</strong></div>
+<div class="actions"><button id="save">Save daily report</button><button class="secondary" id="clear" style="flex:1 1 100%">Clear form</button></div>
+<p class="muted" id="editNote"></p>
+</div>
+</section>
+
+<section id="saved" class="hidden">
+<div class="pagehead"><h1>History</h1></div>
+<label class="search" for="histSearch"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/></svg><input id="histSearch" type="search" autocomplete="off" placeholder="Search store, name, date or brand"></label>
+<p class="histmeta" id="savedCount"></p>
+<div id="reports"></div>
+</section>
+
+<section id="export" class="hidden">
+<div class="pagehead"><h1>Export</h1><p>Send your reports as an Excel file when you have a connection.</p></div>
+<div class="notice">Reports are saved on this device only. Don’t clear browser data or uninstall the app before you export, and download a backup now and then.</div>
+<div class="card">
+<h2>Export reports to Excel</h2>
+<p class="muted">Pick any date range: 1 day, 8 days, 2 weeks or longer. The workbook has a daily summary and the individual product lines.</p>
+<div class="grid" style="margin-top:14px">
+<div class="field"><label for="from">From date</label><input type="date" id="from"></div>
+<div class="field"><label for="to">To date</label><input type="date" id="to"></div>
+<div class="field wide"><label for="exportStore">Store filter</label><select id="exportStore"><option value="">All stores</option></select></div>
+</div>
+<div class="row" style="margin-top:18px"><h2 style="font-size:15px">Reports to include</h2><div class="actions" style="margin:0"><button type="button" class="secondary" id="selectAll" style="padding:8px 13px">Select all</button><button type="button" class="secondary" id="selectNone" style="padding:8px 13px">Clear</button></div></div>
+<div id="exportList"></div>
+<div class="actions"><button id="exportBtn" style="flex:1 1 100%;padding:15px">Export selected to Excel (.xlsx)</button><button class="secondary" id="exportCsv" style="flex:1 1 100%">Export selected to CSV</button></div>
+<p class="muted" id="exportInfo"></p>
+</div>
+<div class="card"><h2>Backup and restore</h2><p class="muted">Download a backup file to keep your reports safe if this browser’s data is ever cleared. Restoring adds the backed-up reports without deleting the ones already on this device.</p><div class="actions"><button class="secondary" id="backup">Download backup (.json)</button><button class="secondary" id="restoreBtn">Restore from backup</button><input type="file" id="restore" accept=".json,application/json" class="hidden"></div></div>
+<div class="card"><h2>What the Excel file contains</h2><p><b>Daily Summary:</b> one row per report, with BA, store, promotions used, foot traffic, total units and gross sales.</p><p><b>Sales Details:</b> every product line with brand, type, size, color, quantity and its promotion.</p><p><b>Product Summary:</b> total units per brand, type, size and color, including how many sold on promo.</p></div>
+</section>
+
+</main>
+<nav class="bottom" aria-label="Main"><div class="in">
+<button class="tab active" data-tab="home"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 10.5L12 4l7.5 6.5V19a1 1 0 0 1-1 1h-4v-5.5h-5V20h-4a1 1 0 0 1-1-1z"/></svg><span>Home</span></button>
+<button class="tab" data-tab="entry"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="4.5" width="15" height="15" rx="3"/><path d="M12 9v6M9 12h6"/></svg><span>Report</span></button>
+<button class="tab" data-tab="saved"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 7.5h14M5 12h14M5 16.5h8"/></svg><span>History</span></button>
+<button class="tab" data-tab="export"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V4.5M8 8.5l4-4 4 4"/><path d="M5 14v4a1.5 1.5 0 0 0 1.5 1.5h11A1.5 1.5 0 0 0 19 18v-4"/></svg><span>Export</span></button>
+</div></nav>
+<datalist id="dlBa"></datalist><datalist id="dlStore"></datalist><datalist id="dlProd"></datalist><div class="toast" id="toast" role="status"></div>
+<div id="sheetWrap" class="hidden"><div class="scrim" data-close></div>
+<div class="sheet" role="dialog" aria-modal="true" aria-labelledby="shTitle">
+<div class="grab"></div>
+<div class="sbody" id="sbody">
+<div class="shhead"><div style="min-width:0"><h2 id="shTitle"></h2><p id="shSub"></p></div><button class="x" data-close aria-label="Close"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<div class="stat"><small>Gross sales</small><strong id="shGross"></strong></div>
+<div class="two"><div class="stat"><small>Units</small><strong id="shUnits"></strong></div><div class="stat"><small>Foot traffic</small><strong id="shFt"></strong></div></div>
+<div id="shItems"></div>
+</div>
+<div class="shact"><button class="danger" id="shDel">Delete</button><button id="shEdit">Edit</button></div>
+</div></div>
+<div id="setup" class="hidden"><div class="card"><img class="wlogo" src="data:image/png;base64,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" alt="Avon"><h2>Hi, welcome!</h2><p class="muted">Type your full name as Brand Ambassador. The app locks to you on this phone, and your name goes on every report you save.</p><div class="field" style="margin-top:14px"><label for="setupName">Your full name</label><input id="setupName" autocomplete="off" placeholder="e.g. Maria Santos"></div><div class="actions"><button id="setupBtn" style="width:100%;padding:15px">Continue</button></div></div></div>
+<script>
+const $=id=>document.getElementById(id);
+const MASTER={"REGINA":{"Regina Convertible Bra":{"BLACK":["32A","32B","34A","34B","36A","36B","38A","38B","40B","40C"],"NUDE":["32A","32B","34A","34B","36A","36B","38A","38B","40B","40C"]}},"LUNA":{"Luna Non Wire Seamfree":{"IVORY":["32A","32B","34A","34B","36A","36B","36C","38A","38B","38C","40B","40C","42B","42C","44D"],"CHEST":["32A","32B","34A","34B","36A","36B","36C","38A","38B","38C","40B","40C","42B","42C","44D"]}},"SARI":{"Sari 3In1 Midi Seamfree Panty Pack":{"":["Large","Medium","Extra Large","XXL","XXXL"]},"Sari Non Wire Seamfree":{"COFFEE":["32A","32B","34A","34B","36A","36B","36C","38A","38B","38C","40B","40C","42B","42C","44D"],"TAN":["32A","32B","34A","34B","36A","36B","36C","38A","38B","38C","40B","40C","42B","42C","44D"]}},"MICAH":{"Micah Underwire Convertible Lace Bra":{"CHAMPAGNE":["32A","32B","34A","34B","36A","36B","36C","38A","38B","38C","40B","40C"],"MIDNIGHT BLUE":["32A","32B","34A","34B","36A","36B","36C","38A","38B","38C","40B","40C"]}},"AVINA":{"Avina Non Wire 360° Comfort Full Cup Bra":{"LT GRAY":["34A","34B","36A","36B","38A","38B"],"MOCHA":["34A","34B","36A","36B","38A","38B"]}},"EMBER":{"Ember Underwire Convertible Lace Bra":{"BURGUNDY":["32A","32B","34A","34B","36A","36B","36C","38A","38B","38C","40B","40C"],"EMERALD GREEN":["32A","32B","34A","34B","36A","36B","36C","38A","38B","38C","40B","40C"]},"Ember 3in1 Comfy Sexy Low-Rise Panty Pack":{"":["Large","Medium","Small","Extra Large","XXL","XXXL"]}},"AMAYA":{"Amaya 3 in 1 Dream Curve Low-Rise Panty Pack":{"":["Large","Medium","Extra Large","XXL","XXXL"]},"Amaya Non Wire Dream Curve Moulded Bra":{"CREAM":["32A","32B","34A","34B","36A","36B","36C","38A","38B","38C","40B","40C","42B","42C","44D"],"BLACK":["32A","32B","34A","34B","36A","36B","36C","38A","38B","38C","40B","40C","42B","42C","44D"]}},"ANITA":{"Anita Underwire Dream Curve Moulded Bra":{"CREAM":["32A","32B","34A","34B","36A","36B","36C","38A","38B","38C","40B","40C","42B","42C","44D"],"ESPRESSO":["32A","32B","34A","34B","36A","36B","36C","38A","38B","38C","40B","40C","42B","42C","44D"]}},"ALMIRA":{"Almira Non Wire 360° Comfort 2PC Bra Set":{"ROSE LILAC":["34A","34B","36A","36B","36C","38A","38B","38C","40B","40C"],"LST GRN":["34A","34B","36A","36B","36C","38A","38B","38C","40B","40C"]}},"ROSA":{"Rosa Underwire Dream Sculpt Bra":{"BLACK":["32A","32B","34A","34B","36A","36B","36C","38A","38B","38C","40B","40C"],"WINE":["32A","32B","34A","34B","36A","36B","36C","38A","38B","38C","40B","40C"]},"Rosa 3in1 Comfy Sexy Low-Rise Panty Pack":{"":["Large","Medium","Small","Extra Large","XXL","XXXL"]}},"ANGIE":{"Angie Underwire 360° Comfort Full Cup Convertible Bra":{"DRK OLVE":["34A","34B","36A","36B","36C","38A","38B","38C","40B","40C"],"LST":["34A","34B","36A","36B","36C","38A","38B","38C","40B","40C"]},"Angie 3in1 Fabri-Air Low-Rise Panty Pack":{"":["Large","Medium","Small","Extra Large","XXL","XXXL"]}},"FRANCESCA":{"Francesca Underwire Custom Boost Bra":{"LST":["32A","32B","34A","34B","36A","36B","36C","38A","38B","38C","40B","40C"],"CARAMEL":["32A","32B","34A","34B","36A","36B","36C","38A","38B","38C","40B","40C"]}},"SOFIA":{"Sofia Non Wire Ultra Comfort Moulded Bra":{"BLK":["32A","32B","34A","34B","36A","36B","36C","38A","38B","38C","40B","40C"],"AUBURN":["32A","32B","34A","34B","36A","36B","36C","38A","38B","38C","40B","40C"]}},"MAYA":{"Maya Non Wire Fresh Fit Moulded Bra":{"LT BLUE":["32A","32B","34A","34B","36A","36B","36C","38A","38B","38C","40B","40C"],"LST":["32A","32B","34A","34B","36A","36B","36C","38A","38B","38C","40B","40C"]}},"BLAISE":{"Blaise Underwire Push Up Lace Bra":{"ROSE":["32A","32B","34A","34B","36A","36B","36C","38A","38B","38C","40B","40C"],"RUST":["32A","32B","34A","34B","36A","36B","36C","38A","38B","38C","40B","40C"]}}};
+const SRP={"REGINA":{"Regina Convertible Bra":799},"LUNA":{"Luna Non Wire Seamfree":799},"SARI":{"Sari 3In1 Midi Seamfree Panty Pack":699,"Sari Non Wire Seamfree":899},"MICAH":{"Micah Underwire Convertible Lace Bra":799},"AVINA":{"Avina Non Wire 360° Comfort Full Cup Bra":699},"EMBER":{"Ember Underwire Convertible Lace Bra":799,"Ember 3in1 Comfy Sexy Low-Rise Panty Pack":699},"AMAYA":{"Amaya 3 in 1 Dream Curve Low-Rise Panty Pack":699,"Amaya Non Wire Dream Curve Moulded Bra":1099},"ANITA":{"Anita Underwire Dream Curve Moulded Bra":1199},"ALMIRA":{"Almira Non Wire 360° Comfort 2PC Bra Set":999},"ROSA":{"Rosa Underwire Dream Sculpt Bra":799,"Rosa 3in1 Comfy Sexy Low-Rise Panty Pack":699},"ANGIE":{"Angie Underwire 360° Comfort Full Cup Convertible Bra":799,"Angie 3in1 Fabri-Air Low-Rise Panty Pack":699},"FRANCESCA":{"Francesca Underwire Custom Boost Bra":799},"SOFIA":{"Sofia Non Wire Ultra Comfort Moulded Bra":799},"MAYA":{"Maya Non Wire Fresh Fit Moulded Bra":799},"BLAISE":{"Blaise Underwire Push Up Lace Bra":799}};
+const KEY='ba_offline_sales_v1',DKEY=KEY+'_draft',PKEY=KEY+'_last',FIELDS=['ba','store','date','ft','reportNote'];
+function load(k,d){try{const v=JSON.parse(localStorage.getItem(k));return v??d;}catch(e){return d;}}
+let reports=load(KEY,[]),editing=null,lines=[];const AKEY=KEY+'_ba';let lockedBA=load(AKEY,'');if(!Array.isArray(reports))reports=[];
+const d0=new Date(),today=new Date(d0.getTime()-d0.getTimezoneOffset()*6e4).toISOString().slice(0,10);$('date').value=today;
+function persist(){try{localStorage.setItem(KEY,JSON.stringify(reports));return true;}catch(e){alert('Could not save on this device. Storage may be full. Download a backup now.');return false;}}
+const blank=()=>({brand:'',product:'',size:'',color:'',qty:1,promo:'No promo'});
+function toast(m){const t=$('toast');t.textContent=m;t.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove('show'),2400);}
+function saveDraft(){try{localStorage.setItem(DKEY,JSON.stringify({editing,lines,f:Object.fromEntries(FIELDS.map(k=>[k,$(k).value]))}));}catch(e){}}
+function fillLists(){const u=k=>[...new Set(reports.flatMap(r=>k==='p'?r.items.map(x=>x.product):[k==='b'?r.ba:r.store]))].sort(),o=a=>a.map(v=>`<option value="${esc(v)}">`).join('');$('dlBa').innerHTML=o(u('b'));$('dlStore').innerHTML=o(u('s'));$('dlProd').innerHTML=o(u('p'));}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function money(n){return '₱'+Number(n||0).toLocaleString('en-PH',{minimumFractionDigits:2,maximumFractionDigits:2});}
+const sel=(i,k,list,v,ph,dis)=>{if(v&&!list.includes(v))list=[...list,v];return `<select data-i="${i}" data-k="${k}"${dis?' disabled':''}><option value="">${ph}</option>${list.map(o=>`<option value="${esc(o)}"${o===v?' selected':''}>${esc(o)}</option>`).join('')}</select>`;};
+const PROMOS=['No promo','10% OFF','20% OFF','30% OFF','50% OFF','P200 OFF ON SELECT','P300 OFF ON SELECT','P500 OFF ON SELECT','10% OFF + 200P OFF','10% OFF + 10% SMAC','BOGO (BUY ONE, GET ONE)','15% OFF'],ORD=['Small','Medium','Large','Extra Large','XXL','XXXL'];
+const isBra=s=>/^\d{2}[A-Z]$/i.test(String(s||'').trim()),typeOf=s=>s?(isBra(s)?'BRA':'PANTY'):'';
+const prodOf=(M,ty)=>Object.keys(M||{}).find(p=>typeOf(Object.values(M[p])[0][0])===ty);
+function sizesOf(M){const s=new Set();Object.values(M).forEach(P=>Object.values(P).forEach(z=>z.forEach(v=>s.add(v))));return [...s].sort((a,b)=>(isBra(b)-isBra(a))||(isBra(a)?0:ORD.indexOf(a)-ORD.indexOf(b)));}
+function lineTotal(srp,qty,promo){const s=String(promo||'').toUpperCase(),q=Number(qty)||0;if(s.startsWith('BOGO'))return Math.round(srp*Math.ceil(q/2)*100)/100;let u=srp;for(const tk of s.split('+')){const k=tk.trim();let m;if((m=k.match(/^(\d+)%/)))u*=1-m[1]/100;else if((m=k.match(/^P?(\d+)P?\b/)))u-=Number(m[1]);}return Math.round(Math.max(u,0)*q*100)/100;}
+function fix(x,k){const M=MASTER[x.brand];if(!M)return;if(k==='brand'){x.size='';x.color='';x.product='';return;}if(k==='size'){const ty=typeOf(x.size),p=prodOf(M,ty),cs=p?Object.keys(M[p]):[];x.product=p||'';if(ty==='PANTY')x.color='';else if(!cs.includes(x.color))x.color=cs.length===1?cs[0]:'';}}
+function renderLines(){
+ const B=Object.keys(MASTER);
+ $('items').innerHTML=lines.map((x,i)=>{
+  const M=MASTER[x.brand],txt=x.brand==='Other'||(x.brand&&!M),ty=typeOf(x.size),p=M&&prodOf(M,ty),P=p?M[p]:null,cs=P?Object.keys(P):[],nc=ty==='PANTY',pv=x.promo||'No promo',pl=PROMOS.includes(pv)?PROMOS:[...PROMOS,pv];
+  const f=(k,l,h)=>`<div class="field ${k}"><label>${l}</label>${h}</div>`,t=(k,ph)=>`<input data-i="${i}" data-k="${k}" value="${esc(x[k])}" placeholder="${ph}">`;
+  return `<div class="item">`+f('brand','Brand',sel(i,'brand',[...B,'Other'],x.brand,'Select brand'))+
+  (txt?f('size','Size',t('size','32B / Medium'))+f('color','Color',t('color','Black / —'))
+  :f('size','Size'+(ty?` <span class="pill">${ty}</span>`:''),sel(i,'size',M?sizesOf(M):[],x.size,'Select size',!M))+f('color','Color',nc?'<select disabled><option>No color</option></select>':sel(i,'color',cs,x.color,'Select color',!P)))+
+  f('qty','Qty',`<input data-i="${i}" data-k="qty" type="number" min="1" step="1" inputmode="numeric" value="${esc(x.qty)}">`)+
+  f('promo','Promo',`<select data-i="${i}" data-k="promo">${pl.map(o=>`<option value="${esc(o)}"${o===pv?' selected':''}>${esc(o)}</option>`).join('')}</select>`)+
+  `<button class="danger rm" data-remove="${i}" title="Remove" aria-label="Remove product line">×</button></div>`;}).join('');
+ $('lineCount').textContent=lines.length+' product lines';updateTotals();
+}
+function updateTotals(){let q=lines.reduce((a,x)=>a+(Number(x.qty)||0),0);$('qtyTotal').textContent=q;}
+function resetForm(keep){editing=null;lines=[blank()];['ft','reportNote'].forEach(x=>$(x).value='');if(!keep){$('ba').value=lockedBA;$('store').value='';}$('date').value=today;$('editNote').textContent='';renderLines();try{localStorage.removeItem(DKEY);}catch(e){}}
+function loadReport(r){editing=r.id;$('ba').value=r.ba;$('store').value=r.store;$('date').value=r.date;$('ft').value=r.ft;$('reportNote').value=r.reportNote||'';lines=r.items.map(x=>({...x,brand:x.brand||'Other',promo:x.promo||'No promo'}));$('editNote').textContent='Editing saved report for '+r.date;renderLines();saveDraft();showTab('entry');window.scrollTo(0,0);}
+function showTab(t){document.querySelectorAll('section').forEach(s=>s.classList.toggle('hidden',s.id!==t));document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active',b.dataset.tab===t));if(t==='saved')renderReports();if(t==='export')updateExportStores();if(t==='home')renderHome();window.scrollTo(0,0);}
+document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>showTab(b.dataset.tab));
+$('add').onclick=()=>{lines.push(blank());renderLines();saveDraft();const q=document.querySelectorAll('#items .brand select');q[q.length-1].focus();};
+$('items').addEventListener('input',e=>{const i=e.target.dataset.i,k=e.target.dataset.k;if(i!==undefined&&k){const x=lines[Number(i)];x[k]=e.target.value;if(e.target.tagName==='SELECT'&&['brand','size'].includes(k)){fix(x,k);renderLines();}else updateTotals();saveDraft();}});
+$('items').addEventListener('click',e=>{if(e.target.dataset.remove!==undefined){lines.splice(Number(e.target.dataset.remove),1);renderLines();saveDraft();}});
+
+$('clear').onclick=()=>{if(confirm('Clear the current form?'))resetForm();};
+$('save').onclick=()=>{
+ const ba=lockedBA||$('ba').value.trim(),store=$('store').value.trim(),date=$('date').value;
+ FIELDS.forEach(k=>$(k).classList.remove('bad'));
+ const miss=[['ba',ba],['store',store],['date',date]].filter(q=>!q[1]).map(q=>q[0]);
+ if(miss.length){miss.forEach(k=>$(k).classList.add('bad'));$(miss[0]).focus();toast('Please fill in the highlighted fields.');return;}
+ const valid=lines.filter(x=>(x.size||'').trim()&&(Number(x.qty)||0)>0).map(x=>{const M=MASTER[x.brand],size=x.size.trim(),type=typeOf(size),product=(M&&prodOf(M,type))||x.product||'',srp=(SRP[x.brand]&&SRP[x.brand][product])||0,qty=Number(x.qty),promo=x.promo||'No promo';return {brand:x.brand||'Other',type,product,size,color:(x.color||'').trim(),qty,promo,srp,amt:srp?lineTotal(srp,qty,promo):0};});
+ if(lines.some(x=>x.brand&&!(x.size||'').trim())){toast('Choose a size for each line, or remove the empty line.');return;}
+ if(lines.some(x=>MASTER[x.brand]&&typeOf(x.size)==='BRA'&&!x.color)){toast('Choose a color for each bra.');return;}
+ if(!valid.length){toast('Add at least one product with a quantity.');return;}
+ if(valid.some(x=>!x.srp)&&!confirm('Some items have no price (Other brand), so their sales are not counted in the total. Save anyway?'))return;
+ let g=Math.round(valid.reduce((a,x)=>a+x.amt,0)*100)/100;if(!g&&editing){const o=reports.find(x=>x.id===editing);if(o)g=o.gross||0;}
+ const r={id:editing||('r'+Date.now()+Math.random().toString(16).slice(2)),ba,store,date,reportNote:$('reportNote').value.trim(),ft:Number($('ft').value)||0,gross:g,items:valid,updated:new Date().toISOString()};
+ const dup=reports.findIndex(x=>x.id!==r.id&&x.ba.toLowerCase()===ba.toLowerCase()&&x.store.toLowerCase()===store.toLowerCase()&&x.date===date);if(dup>=0){if(!confirm('A report for this BA, store and date already exists. Replace it?'))return;reports.splice(dup,1);}const idx=reports.findIndex(x=>x.id===r.id);if(idx>=0)reports[idx]=r;else reports.push(r);
+ if(!persist())return;try{localStorage.setItem(PKEY,JSON.stringify({ba,store}));}catch(e){}toast('Report saved on this device.');resetForm(true);renderReports();window.scrollTo(0,0);
+};
+function renderReports(){
+ fillLists();
+ const q=($('histSearch').value||'').trim().toLowerCase(),N=reports.length;
+ const hay=r=>{const d=parseD(r.date);return [r.store,r.ba,r.date,fmtDate(r.date,1),d.toLocaleDateString('en-US',{weekday:'long',month:'long'}),...r.items.map(x=>(x.brand||'')+' '+(x.product||''))].join(' ').toLowerCase();};
+ const list=[...reports].filter(r=>!q||q.split(/\s+/).every(t=>hay(r).includes(t))).sort((a,b)=>b.date.localeCompare(a.date)||a.store.localeCompare(b.store));
+ $('savedCount').textContent=q?list.length+' of '+N+(N===1?' report':' reports')+' match':N+(N===1?' report':' reports')+' on this phone · each date is saved separately';
+ let html='',cur='';
+ for(const r of list){
+  const m=r.date.slice(0,7);
+  if(m!==cur){cur=m;html+=`<h3 class="mhead">${parseD(r.date).toLocaleDateString('en-US',{month:'long',year:'numeric'})}</h3>`;}
+  const d=parseD(r.date);
+  html+=`<div class="hrow"><button class="hmain" data-open="${esc(r.id)}" aria-haspopup="dialog"><span class="dbadge"><b>${d.getDate()}</b><i>${d.toLocaleDateString('en-US',{weekday:'short'})}</i></span><span class="hinfo"><b>${esc(r.store)}</b><small>${esc(r.ba)} · ${unitsOf(r)} units · FT ${r.ft}</small></span><strong class="hamt">${money(r.gross)}</strong></button></div>`;
+ }
+ $('reports').innerHTML=html||`<p class="empty">${q?'No reports match “'+esc($('histSearch').value.trim())+'”.':'No saved reports yet. Your daily reports will show up here.'}</p>`;
+ renderHome();
+}
+let sheetId=null,sheetTimer=0;
+function openSheet(id){const r=reports.find(x=>x.id===id);if(!r)return;sheetId=id;clearTimeout(sheetTimer);
+ $('shTitle').textContent=r.store;
+ $('shSub').textContent=parseD(r.date).toLocaleDateString('en-US',{weekday:'long',year:'numeric',month:'long',day:'numeric'})+' · '+r.ba;
+ $('shGross').textContent=money(r.gross);$('shUnits').textContent=unitsOf(r);$('shFt').textContent=r.ft;
+ $('shItems').innerHTML=(r.items||[]).map(x=>{const head=[x.brand||'Other',x.size,x.color].filter(Boolean).join(' · '),sub=[x.product,x.promo||'No promo'].filter(Boolean).join(' · ');return `<div class="li"><div><b>${esc(head)}</b><small>${esc(sub)}</small></div><span class="qx">×${esc(x.qty)}</span></div>`;}).join('')+(r.reportNote?`<div class="li"><div><b>Notes</b><small>${esc(r.reportNote)}</small></div></div>`:'');
+ $('sheetWrap').classList.remove('hidden');$('sbody').scrollTop=0;document.body.style.overflow='hidden';
+ requestAnimationFrame(()=>requestAnimationFrame(()=>$('sheetWrap').classList.add('show')));$('shEdit').focus({preventScroll:true});}
+function closeSheet(now){sheetId=null;$('sheetWrap').classList.remove('show');document.body.style.overflow='';clearTimeout(sheetTimer);if(now)$('sheetWrap').classList.add('hidden');else sheetTimer=setTimeout(()=>$('sheetWrap').classList.add('hidden'),230);}
+$('sheetWrap').addEventListener('click',e=>{if(e.target.closest('[data-close]'))closeSheet();});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&sheetId)closeSheet();});
+$('shEdit').onclick=()=>{const r=reports.find(x=>x.id===sheetId);closeSheet(true);if(r)loadReport(r);};
+$('shDel').onclick=()=>{if(!sheetId||!confirm('Delete this saved report?'))return;reports=reports.filter(x=>x.id!==sheetId);persist();closeSheet();renderReports();updateExportStores();toast('Report deleted.');};
+$('reports').addEventListener('click',e=>{const t=e.target.closest('[data-open]');if(t)openSheet(t.dataset.open);});
+$('histSearch').addEventListener('input',renderReports);
+function updateExportStores(){let cur=$('exportStore').value,stores=[...new Set(reports.map(r=>r.store))].sort();$('exportStore').innerHTML='<option value="">All stores</option>'+stores.map(s=>`<option>${esc(s)}</option>`).join('');$('exportStore').value=stores.includes(cur)?cur:'';updateExportInfo();}
+function filteredReports(){let a=$('from').value,b=$('to').value,s=$('exportStore').value;return reports.filter(r=>(!a||r.date>=a)&&(!b||r.date<=b)&&(!s||r.store===s)).sort((x,y)=>x.date.localeCompare(y.date)||x.store.localeCompare(y.store)||x.ba.localeCompare(y.ba));}
+function selectedReports(){let ids=[...document.querySelectorAll('.export-check:checked')].map(x=>x.value);return filteredReports().filter(r=>ids.includes(r.id));}
+function updateExportInfo(){let rs=selectedReports(),available=filteredReports();$('exportList').innerHTML=available.length?available.map(r=>`<label class="report" style="display:flex;align-items:center;gap:10px;cursor:pointer"><input class="export-check ck" type="checkbox" value="${esc(r.id)}" checked><span style="flex:1"><b>${esc(r.date)} · ${esc(r.store)}</b><br><span class="muted">${esc(r.ba)} · ${r.items.reduce((n,x)=>n+x.qty,0)} units</span></span><b>${money(r.gross)}</b></label>`).join(''):'<p class="muted">No saved reports match these filters.</p>';let count=available.length;$('exportInfo').textContent=rs.length+' of '+count+' daily report(s) selected · '+rs.reduce((a,r)=>a+r.items.reduce((n,x)=>n+x.qty,0),0)+' units · '+money(rs.reduce((a,r)=>a+r.gross,0));}
+$('exportList').addEventListener('change',e=>{if(e.target.classList.contains('export-check')){let rs=selectedReports();$('exportInfo').textContent=rs.length+' of '+filteredReports().length+' daily report(s) selected · '+rs.reduce((a,r)=>a+r.items.reduce((n,x)=>n+x.qty,0),0)+' units · '+money(rs.reduce((a,r)=>a+r.gross,0));}});
+$('selectAll').onclick=()=>{document.querySelectorAll('.export-check').forEach(x=>x.checked=true);updateExportInfo();};
+$('selectNone').onclick=()=>{document.querySelectorAll('.export-check').forEach(x=>x.checked=false);let rs=selectedReports();$('exportInfo').textContent='0 of '+filteredReports().length+' daily report(s) selected';};
+['from','to','exportStore'].forEach(id=>$(id).addEventListener('change',updateExportInfo));
+function xml(s){return String(s??'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&apos;');}
+function col(n){let s='';while(n){let r=(n-1)%26;s=String.fromCharCode(65+r)+s;n=Math.floor((n-1)/26);}return s;}
+function sheetXml(rows,w,money){const max=Math.max(1,...rows.map(r=>r.length)),last=col(max)+rows.length;const body=rows.map((r,i)=>`<row r="${i+1}">${r.map((v,j)=>{const ref=col(j+1)+(i+1),s=i===0?1:(money&&money.includes(j)?2:0);if(typeof v==='number'&&Number.isFinite(v))return `<c r="${ref}" s="${s}"><v>${v}</v></c>`;return `<c r="${ref}" s="${s}" t="inlineStr"><is><t xml:space="preserve">${xml(v)}</t></is></c>`;}).join('')}</row>`).join('');return `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><dimension ref="A1:${last}"/><sheetViews><sheetView workbookViewId="0"><pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews><sheetFormatPr defaultRowHeight="18"/><cols>${w.map((n,i)=>`<col min="${i+1}" max="${i+1}" width="${n}" customWidth="1"/>`).join('')}</cols><sheetData>${body}</sheetData><autoFilter ref="A1:${last}"/></worksheet>`;}
+const crcTable=(()=>{let c;let t=[];for(let n=0;n<256;n++){c=n;for(let k=0;k<8;k++)c=(c&1)?(0xedb88320^(c>>>1)):(c>>>1);t[n]=c>>>0;}return t;})();
+function crc32(bytes){let c=0xffffffff;for(let b of bytes)c=crcTable[(c^b)&255]^(c>>>8);return (c^0xffffffff)>>>0;}
+function u16(n){return [n&255,(n>>>8)&255]}function u32(n){return [n&255,(n>>>8)&255,(n>>>16)&255,(n>>>24)&255]}
+function zip(files){let enc=new TextEncoder(),parts=[],central=[],offset=0;for(let [name,content] of Object.entries(files)){let nb=enc.encode(name),data=enc.encode(content),crc=crc32(data);let local=new Uint8Array([...u32(0x04034b50),...u16(20),...u16(0),...u16(0),...u16(0),...u16(0),...u32(crc),...u32(data.length),...u32(data.length),...u16(nb.length),...u16(0),...nb,...data]);parts.push(local);let cen=new Uint8Array([...u32(0x02014b50),...u16(20),...u16(20),...u16(0),...u16(0),...u16(0),...u16(0),...u32(crc),...u32(data.length),...u32(data.length),...u16(nb.length),...u16(0),...u16(0),...u16(0),...u16(0),...u32(0),...u32(offset),...nb]);central.push(cen);offset+=local.length;}let csize=central.reduce((a,x)=>a+x.length,0),count=central.length;let end=new Uint8Array([...u32(0x06054b50),...u16(0),...u16(0),...u16(count),...u16(count),...u32(csize),...u32(offset),...u16(0)]);let all=new Uint8Array(offset+csize+end.length),p=0;for(let x of parts){all.set(x,p);p+=x.length;}for(let x of central){all.set(x,p);p+=x.length;}all.set(end,p);return all;}
+const STYLES='<styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><fonts count="2"><font><sz val="11"/><name val="Calibri"/></font><font><b/><sz val="11"/><color rgb="FFFFFFFF"/><name val="Calibri"/></font></fonts><fills count="3"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FF176B52"/><bgColor indexed="64"/></patternFill></fill></fills><borders count="1"><border><left/><right/><top/><bottom/><diagonal/></border></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="3"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/><xf numFmtId="0" fontId="1" fillId="2" borderId="0" xfId="0" applyFont="1" applyFill="1"/><xf numFmtId="4" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1"/></cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>';
+function workbook(S){const H='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>',N='http://schemas.openxmlformats.org/',R=N+'officeDocument/2006/relationships',C='application/vnd.openxmlformats-officedocument.spreadsheetml.';const f={'[Content_Types].xml':H+`<Types xmlns="${N}package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="${C}sheet.main+xml"/><Override PartName="/xl/styles.xml" ContentType="${C}styles+xml"/>${S.map((s,i)=>`<Override PartName="/xl/worksheets/sheet${i+1}.xml" ContentType="${C}worksheet+xml"/>`).join('')}</Types>`,'_rels/.rels':H+`<Relationships xmlns="${N}package/2006/relationships"><Relationship Id="rId1" Type="${R}/officeDocument" Target="xl/workbook.xml"/></Relationships>`,'xl/workbook.xml':H+`<workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="${R}"><sheets>${S.map((s,i)=>`<sheet name="${s[0]}" sheetId="${i+1}" r:id="rId${i+1}"/>`).join('')}</sheets></workbook>`,'xl/_rels/workbook.xml.rels':H+`<Relationships xmlns="${N}package/2006/relationships">${S.map((s,i)=>`<Relationship Id="rId${i+1}" Type="${R}/worksheet" Target="worksheets/sheet${i+1}.xml"/>`).join('')}<Relationship Id="rId${S.length+1}" Type="${R}/styles" Target="styles.xml"/></Relationships>`,'xl/styles.xml':H+STYLES};S.forEach((s,i)=>f[`xl/worksheets/sheet${i+1}.xml`]=sheetXml(s[1],s[2],s[3]));return zip(f);}
+$('exportBtn').onclick=()=>{const rs=selectedReports();if(!rs.length){toast('Select at least one daily report to export.');return;}const P='No promo',sum=[['Report Date','Brand Ambassador','Store','Promotions Used','Foot Traffic','Total Items','Gross Sales (PHP)','Report Notes']],det=[['Report Date','Brand Ambassador','Store','Brand','Type','Size','Color','Quantity','Promotion','SRP','Net Sales (PHP)']],agg={};
+ for(const r of rs){sum.push([r.date,r.ba,r.store,[...new Set(r.items.map(x=>x.promo||P))].join(', '),r.ft,r.items.reduce((a,x)=>a+x.qty,0),r.gross,r.reportNote||'']);for(const x of r.items){det.push([r.date,r.ba,r.store,x.brand||'',typeOf(x.size),x.size,x.color,x.qty,x.promo||P,x.srp||'',x.amt==null?'':x.amt]);const k=[(x.brand||'').toLowerCase(),typeOf(x.size),x.size.toLowerCase(),x.color.toLowerCase()].join('|'),a=agg[k]=agg[k]||{x,q:0,pr:0,am:0};a.q+=x.qty;a.am+=x.amt||0;if((x.promo||P)!==P)a.pr+=x.qty;}}
+ const prod=[['Brand','Type','Size','Color','Total Units','Units on Promo','Net Sales (PHP)']];Object.values(agg).sort((a,b)=>b.q-a.q).forEach(a=>prod.push([a.x.brand||'',typeOf(a.x.size),a.x.size,a.x.color,a.q,a.pr,Math.round(a.am*100)/100]));
+ const bytes=workbook([['Daily Summary',sum,[12,22,22,34,12,12,18,36],[6]],['Sales Details',det,[12,22,22,14,10,12,14,10,26,12,16],[9,10]],['Product Summary',prod,[14,10,12,14,12,14,16],[6]]]);
+ download(new Blob([bytes],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}),`BA_Sales_${$('from').value||'all'}_to_${$('to').value||'all'}.xlsx`);};
+$('exportCsv').onclick=()=>{let rs=selectedReports();if(!rs.length){toast('Select at least one daily report to export.');return;}let rows=[['Report Date','Brand Ambassador','Store','Brand','Type','Size','Color','Quantity','Promotion','Foot Traffic','Daily Gross Sales','SRP','Net Sales']];for(let r of rs)for(let x of r.items)rows.push([r.date,r.ba,r.store,x.brand||'',typeOf(x.size),x.size,x.color,x.qty,x.promo||'No promo',r.ft,r.gross,x.srp||'',x.amt==null?'':x.amt]);let csv=rows.map(r=>r.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(',')).join('\r\n');download(new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8'}),`BA_Sales_${$('from').value||'all'}_to_${$('to').value||'all'}.csv`);};
+function download(blob,name){let url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1500);}
+$('backup').onclick=()=>{if(!reports.length){toast('No saved reports to back up yet.');return;}download(new Blob([JSON.stringify({app:'ba_offline_sales',version:1,exported:new Date().toISOString(),reports},null,1)],{type:'application/json'}),`BA_Sales_backup_${today}.json`);try{localStorage.setItem(BKEY,JSON.stringify(todayStr()));}catch(e){}renderHome();toast('Backup downloaded.');};
+$('restoreBtn').onclick=()=>$('restore').click();
+$('restore').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;try{const d=JSON.parse(await f.text()),list=Array.isArray(d)?d:d.reports;if(!Array.isArray(list))throw 0;let n=0,skip=0;for(const r of list){if(!r||!r.id||!r.ba||!r.store||!r.date||!Array.isArray(r.items))continue;if(lockedBA&&r.ba.toLowerCase()!==lockedBA.toLowerCase()){skip++;continue;}const i=reports.findIndex(x=>x.id===r.id);if(i<0){reports.push(r);n++;}else if((r.updated||'')>(reports[i].updated||'')){reports[i]=r;n++;}}persist();renderReports();updateExportStores();toast(n+' report(s) restored.'+(skip?' '+skip+' skipped (other BA).':''));}catch(err){toast('That file is not a valid backup.');}};
+document.addEventListener('input',e=>e.target.classList.remove('bad'));
+FIELDS.forEach(k=>$(k).addEventListener('input',saveDraft));
+if(navigator.storage&&navigator.storage.persist)navigator.storage.persist();
+const dr=load(DKEY,null);
+if(dr&&dr.f){FIELDS.forEach(k=>{if(dr.f[k]!==undefined)$(k).value=dr.f[k];});editing=dr.editing||null;lines=Array.isArray(dr.lines)?dr.lines:[];if(editing)$('editNote').textContent='Editing saved report for '+$('date').value;}else{const l=load(PKEY,{});$('ba').value=l.ba||'';$('store').value=l.store||'';}
+if(!lines.length)lines=[blank()];
+
+const BKEY=KEY+'_lastbackup',MET={sales:'Sales',units:'Units',ft:'Foot traffic'};let metric='sales';
+function todayStr(){const d=new Date();return new Date(d.getTime()-d.getTimezoneOffset()*6e4).toISOString().slice(0,10);}
+function dayOf(o){const d=new Date();d.setDate(d.getDate()-o);return new Date(d.getTime()-d.getTimezoneOffset()*6e4).toISOString().slice(0,10);}
+function parseD(s){const p=s.split('-').map(Number);return new Date(p[0],p[1]-1,p[2]);}
+function fmtDate(s,y){return parseD(s).toLocaleDateString('en-US',y?{month:'short',day:'numeric',year:'numeric'}:{month:'short',day:'numeric'});}
+function peso(n){return '₱'+Math.round(n||0).toLocaleString('en-PH');}
+function compact(n,k){if(k==='sales'&&n>=1000)return '₱'+(n/1000).toFixed(n>=10000?0:1).replace('.0','')+'k';return k==='sales'?'₱'+Math.round(n):String(Math.round(n));}
+const unitsOf=r=>r.items.reduce((s,x)=>s+(Number(x.qty)||0),0);
+const IC_CLOCK='<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>',IC_OK='<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M8.5 12.5l2.4 2.4 4.6-5"/></svg>';
+function renderHome(){
+ if(!$('home'))return;
+ const now=new Date(),h=now.getHours(),t=todayStr(),first=(lockedBA||'').split(' ')[0];
+ $('heroDate').textContent=now.toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'});
+ $('heroTitle').textContent=(h<12?'Good morning':h<18?'Good afternoon':'Good evening')+(first?', '+first:'');
+ const todays=reports.filter(r=>r.date===t);
+ if(todays.length){
+  const u=todays.reduce((a,r)=>a+unitsOf(r),0),g=todays.reduce((a,r)=>a+(r.gross||0),0);
+  $('heroSub').textContent='Nice work! Today’s report is saved on this phone.';
+  $('stateTitle').textContent='All set for today';$('stateText').textContent=money(g)+' · '+u+' units';$('stateIcon').innerHTML=IC_OK;
+  $('startBtn').textContent='Edit today’s report';
+ }else{
+  $('heroSub').textContent=reports.length?'Ready to log today’s sales?':'Let’s log your very first day.';
+  $('stateTitle').textContent='Nothing logged yet';$('stateText').textContent='Add today’s units and sales before you head home.';$('stateIcon').innerHTML=IC_CLOCK;
+  $('startBtn').textContent='Start today’s report';
+ }
+ const days=[6,5,4,3,2,1,0].map(o=>{const d=dayOf(o),rs=reports.filter(r=>r.date===d);return {d,o,sales:rs.reduce((a,r)=>a+(r.gross||0),0),units:rs.reduce((a,r)=>a+unitsOf(r),0),ft:rs.reduce((a,r)=>a+(Number(r.ft)||0),0)};});
+ $('range').textContent=fmtDate(days[0].d)+' – '+fmtDate(days[6].d);
+ const tot={sales:0,units:0,ft:0};days.forEach(x=>{tot.sales+=x.sales;tot.units+=x.units;tot.ft+=x.ft;});
+ $('tSales').textContent=peso(tot.sales);$('tUnits').textContent=tot.units.toLocaleString('en-PH');$('tFt').textContent=tot.ft.toLocaleString('en-PH');
+ document.querySelectorAll('.tile').forEach(b=>{const on=b.dataset.m===metric;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);});
+ const vals=days.map(x=>x[metric]),max=Math.max(...vals,0);
+ $('chart').innerHTML=days.map((x,i)=>{const v=vals[i],hh=max?Math.max(v/max*100,v>0?6:0):0;return `<div class="col${x.o===0?' now':''}"><div class="bar-wrap">${v>0?`<span class="val">${compact(v,metric)}</span>`:''}<div class="bar${v>0?' has':''}" style="height:${v>0?hh+'%':'6px'}"></div></div><span class="day">${x.o===0?'Today':parseD(x.d).toLocaleDateString('en-US',{weekday:'short'})}</span></div>`;}).join('');
+ $('chart').setAttribute('aria-label',MET[metric]+' for the last 7 days');
+ const lb=load(BKEY,'');
+ $('bkText').textContent=!reports.length?'Reports live on this phone only. Back up once you have a few saved.':lb?'Last backup '+fmtDate(lb,1)+'. Reports live on this phone only.':'Reports live on this phone only. You have '+reports.length+' saved and no backup yet.';
+ const rec=[...reports].sort((a,b)=>b.date.localeCompare(a.date)||(b.updated||'').localeCompare(a.updated||'')).slice(0,3);
+ $('recent').innerHTML=rec.length?rec.map(r=>`<button class="rrow" data-edit="${esc(r.id)}"><span><b>${esc(r.store)}</b><small>${fmtDate(r.date,1)} · ${unitsOf(r)} units</small></span><strong>${money(r.gross)}</strong></button>`).join(''):'<p class="empty">Nothing here yet. Your saved reports will show up here.</p>';
+}
+$('startBtn').onclick=()=>{const t=reports.filter(r=>r.date===todayStr());if(t.length)loadReport(t[0]);else{showTab('entry');}};
+document.querySelectorAll('.tile').forEach(b=>b.onclick=()=>{metric=b.dataset.m;renderHome();});
+$('homeBackup').onclick=()=>$('backup').click();
+$('seeAll').onclick=()=>showTab('saved');
+$('recent').addEventListener('click',e=>{const b=e.target.closest('[data-edit]');if(b)openSheet(b.dataset.edit);});
+function applyLock(){$('ba').value=lockedBA;$('ba').readOnly=true;$('ba').style.background='#eef3f0';$('setup').classList.add('hidden');renderHome();}
+$('setupBtn').onclick=()=>{const n=$('setupName').value.trim().replace(/\s+/g,' ');if(n.length<2){toast('Please enter your full name.');return;}if(!confirm('Lock this phone to "'+n+'"? Only an admin can change it later.'))return;try{localStorage.setItem(AKEY,JSON.stringify(n));}catch(e){alert('Could not save on this device.');return;}lockedBA=n;applyLock();saveDraft();};
+if(lockedBA)applyLock();else{$('setupName').value=$('ba').value||'';$('setup').classList.remove('hidden');}
+renderLines();renderReports();updateExportStores();showTab('home');
+if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol))navigator.serviceWorker.register('sw.js').catch(()=>{});
+
+// online / offline chip
+function net(){const on=navigator.onLine;$('netChip').classList.toggle('off',!on);$('netText').textContent=on?'Offline ready':'Offline mode';}
+addEventListener('online',net);addEventListener('offline',net);net();
+
+(function(){
+ var ua=navigator.userAgent||'';
+ if(!/^https?:$/.test(location.protocol))return;
+ if(!/FBAN|FBAV|FB_IAB|FBIOS|Messenger|Instagram|Line\/|Viber|Snapchat|MicroMessenger/i.test(ua))return;
+ var el=$('iab');
+ if(/Android/i.test(ua)){
+  var path=location.host+location.pathname+location.search,scheme=location.protocol.replace(':','');
+  el.innerHTML='<b>Open this in Chrome.</b> The link opened inside another app, which can lose your saved reports. <a class="btn" href="intent://'+path+'#Intent;scheme='+scheme+';package=com.android.chrome;S.browser_fallback_url='+encodeURIComponent(location.href)+';end">Open in Chrome</a>';
+ }else{
+  el.innerHTML='<b>Open this in Safari.</b> The link opened inside another app, which can lose your saved reports. Tap the ••• or share button, then choose “Open in Browser”.';
+ }
+ el.classList.remove('hidden');
+})();
+
+</script>
+</body>
+</html>
