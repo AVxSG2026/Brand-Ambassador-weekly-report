@@ -55,3 +55,7 @@ VERSION 1.6
   "Open in Chrome" button (Android) so reports are saved in the real browser.
 - Best practice for BAs: open the link once in Chrome, then use "Install app / Add to Home screen".
   The installed app opens directly, with no "open with" question.
+
+VERSION 1.7 - STORE DROPDOWN
+- Store / branch is now a dropdown of the 11 SM stores. To add or rename a store,
+  edit the STORES list near the top of the script in index.html and re-upload.
