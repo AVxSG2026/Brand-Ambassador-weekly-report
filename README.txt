@@ -1,4 +1,4 @@
-BA SALES - SIMPLE VERSION v3.1 (no scanner)
+BA SALES - SIMPLE VERSION v3.5 (no scanner)
 
 1. Upload ALL files in this folder to your GitHub repository (index.html at the top level). Replace the old files.
 2. Settings > Pages > Deploy from a branch > main > / (root).
@@ -10,7 +10,7 @@ New in v3.1:
 - "Total units" and "Save daily report" stay at the bottom of the Report screen.
 - Dark mode button (moon/sun) and English/Tagalog button (EN/TL) in the top bar. Both are remembered on the phone.
 
-Version tracking: the app version (3.1) is shown at the bottom of the app and written into every export.
+Version tracking: the app version (3.5) is shown at the bottom of the app and written into every export.
 Excel "Daily Summary" has "Saved In Version" and "Exported In Version"; other sheets and the CSV have "App Version".
 When you change the app next time, edit APP_VER near "function xml(" in index.html (e.g. '3.2') and also bump V in sw.js.
 

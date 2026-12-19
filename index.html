@@ -263,7 +263,7 @@ main{position:relative}main.sliding{overflow-x:clip}@keyframes tIn{from{transfor
 <div class="head"><h2>Recent reports</h2><button id="seeAll">See all</button></div>
 <div id="recent"></div>
 </div>
-<p class="foot">Version <span id="verTxt">3.1</span></p>
+<p class="foot">Version <span id="verTxt">3.5</span></p>
 </section>
 
 <section id="entry" class="hidden">
@@ -460,7 +460,7 @@ $('exportList').addEventListener('change',e=>{if(e.target.classList.contains('ex
 $('selectAll').onclick=()=>{document.querySelectorAll('.export-check').forEach(x=>x.checked=true);updateExportInfo();};
 $('selectNone').onclick=()=>{document.querySelectorAll('.export-check').forEach(x=>x.checked=false);let rs=selectedReports();$('exportInfo').textContent='0 of '+filteredReports().length+' daily report(s) selected';};
 ['from','to','exportStore'].forEach(id=>$(id).addEventListener('change',updateExportInfo));
-const APP_VER='3.1';
+const APP_VER='3.5';
 function xml(s){return String(s??'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&apos;');}
 function col(n){let s='';while(n){let r=(n-1)%26;s=String.fromCharCode(65+r)+s;n=Math.floor((n-1)/26);}return s;}
 function sheetXml(rows,w,money){const max=Math.max(1,...rows.map(r=>r.length)),last=col(max)+rows.length;const body=rows.map((r,i)=>`<row r="${i+1}">${r.map((v,j)=>{const ref=col(j+1)+(i+1),s=i===0?1:(money&&money.includes(j)?2:0);if(typeof v==='number'&&Number.isFinite(v))return `<c r="${ref}" s="${s}"><v>${v}</v></c>`;return `<c r="${ref}" s="${s}" t="inlineStr"><is><t xml:space="preserve">${xml(v)}</t></is></c>`;}).join('')}</row>`).join('');return `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><dimension ref="A1:${last}"/><sheetViews><sheetView workbookViewId="0"><pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews><sheetFormatPr defaultRowHeight="18"/><cols>${w.map((n,i)=>`<col min="${i+1}" max="${i+1}" width="${n}" customWidth="1"/>`).join('')}</cols><sheetData>${body}</sheetData><autoFilter ref="A1:${last}"/></worksheet>`;}
