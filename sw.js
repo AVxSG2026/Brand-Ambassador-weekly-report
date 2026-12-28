@@ -1,4 +1,4 @@
-const V='ba-scan-v3.9',FILES=['./','index.html','manifest.webmanifest','icon-180.png','icon-192.png','icon-512.png','icon-maskable-512.png'];
+const V='ba-scan-v4.0',FILES=['./','index.html','manifest.webmanifest','icon-180.png','icon-192.png','icon-512.png','icon-maskable-512.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(FILES.map(f=>new Request(f,{cache:'reload'})))).then(()=>self.skipWaiting()));});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>(x.startsWith('ba-scan-v')&&x!==V)||x==='ba-ocr-v1').map(x=>caches.delete(x)))).then(()=>self.clients.claim()));});
 /* Network-first: always try the newest files when online (4 s limit), fall back to the saved copy when offline or the signal is weak. */
